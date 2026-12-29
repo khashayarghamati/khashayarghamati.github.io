@@ -8,14 +8,14 @@
   <!-- DNS Prefetch and Preconnect for Performance -->
 
   <!-- SEO Meta Tags -->
-  <title>GraphRAG and Bayesian Networks for Cold-Start Market Basket Recommendation</title>
-  <meta name="description" content="LLM-augmented GraphRAG with a GPT-4 cold-start handler vs Bayesian networks for market basket recommendation: ten architectures compared on Instacart.">
-  <meta name="keywords" content="recommender systems, market basket recommendation, cold start problem, GraphRAG, retrieval-augmented generation, Bayesian networks, knowledge graphs, large language models, GPT-4, Instacart, grocery recommendation, cold start handler, popularity fallback, semantic matching, F1@10, Khashayar Ghamati, Ali Fallahi, Mohamad Reza Shahabian Alashti, Abolfazl Zaraki, University of Hertfordshire">
+  <title>Bayesian Inference or GraphRAG? A Like-for-Like Comparison on the Same Graphs</title>
+  <meta name="description" content="A controlled comparison of Bayesian inference and GraphRAG on the same three graphs for grocery basket recommendation, for known and cold-start customers. Manuscript in preparation; results, code and data will be released on publication.">
+  <meta name="keywords" content="recommender systems, market basket analysis, within-basket recommendation, cold start, GraphRAG, retrieval-augmented generation, Bayesian networks, Bayesian inference, large language models, grocery recommendation, Khashayar Ghamati, Ali Fallahi, Pooya Sagharchiha, Mohamad Reza Shahabian Alashti, University of Hertfordshire">
   <meta name="author" content="Khashayar Ghamati">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="LLM-Augmented GraphRAG and Bayesian Networks for Cold-Start-Resilient Market Basket Recommendation">
-  <meta property="og:description" content="Comparative study of ten recommender architectures under warm and cold start conditions on Instacart. Proposes an LLM-augmented GraphRAG with a GPT-4 cold start handler that restores F1@10 from a 100% collapse to 0.0262.">
+  <meta property="og:title" content="Bayesian Inference or GraphRAG? A Like-for-Like Comparison on the Same Graphs for Known and Cold-Start Customers">
+  <meta property="og:description" content="A controlled comparison of two ways of using the same graph for grocery basket recommendation: Bayesian inference and GraphRAG. Manuscript in preparation; results will be released on publication.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ghamati.com/graphrag-bn-recsys/">
   <meta property="og:site_name" content="Khashayar Ghamati - AI Research">
@@ -32,8 +32,8 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ghamati.com/images/og-card.jpg">
-  <meta name="twitter:title" content="LLM-Augmented GraphRAG and Bayesian Networks for Cold-Start-Resilient Market Basket Recommendation">
-  <meta name="twitter:description" content="Ten recommender architectures compared on Instacart. LLM-augmented GraphRAG with GPT-4 cold start handler restores recommendation quality when historical data is absent.">
+  <meta name="twitter:title" content="Bayesian Inference or GraphRAG? A Like-for-Like Comparison on the Same Graphs">
+  <meta name="twitter:description" content="Two ways of using the same graph for grocery basket recommendation, compared for known and cold-start customers. Manuscript in preparation; results will be released on publication.">
 
 
   <link rel="canonical" href="https://ghamati.com/graphrag-bn-recsys/">
@@ -56,7 +56,7 @@
     {
       "@context": "https://schema.org",
       "@type": "ScholarlyArticle",
-      "headline": "LLM-Augmented GraphRAG and Bayesian Networks for Cold-Start-Resilient Market Basket Recommendation",
+      "headline": "Bayesian Inference or GraphRAG? A Like-for-Like Comparison on the Same Graphs for Known and Cold-Start Customers",
       "author": [
         {
           "@type": "Person",
@@ -81,38 +81,36 @@
         },
         {
           "@type": "Person",
-          "name": "Mohamad Reza Shahabian Alashti",
+          "name": "Pooya Sagharchiha",
           "affiliation": {
             "@type": "Organization",
-            "name": "University of Hertfordshire"
+            "name": "Binj App Inc"
           }
         },
         {
           "@type": "Person",
-          "name": "Abolfazl Zaraki",
+          "name": "Mohamad Reza Shahabian Alashti",
           "affiliation": {
             "@type": "Organization",
             "name": "University of Hertfordshire"
           }
         }
       ],
-      "datePublished": "2026",
+      "dateModified": "2026-12-29",
       "url": "https://ghamati.com/graphrag-bn-recsys/",
       "inLanguage": "en",
       "about": [
         "recommender systems",
-        "market basket recommendation",
+        "market basket analysis",
         "cold start problem",
         "GraphRAG",
         "retrieval-augmented generation",
         "Bayesian networks",
-        "knowledge graphs",
         "large language models",
         "grocery recommendation"
       ],
-      "description": "A comparative study of ten recommendation architectures spanning Bayesian network models, GraphRAG systems, and traditional baselines, evaluated under warm and cold start conditions on the Instacart grocery dataset (over 32 million order-product records). Proposes an LLM-augmented GraphRAG architecture with a dedicated GPT-4 cold start handler.",
-      "keywords": "recommender systems, market basket recommendation, cold start, GraphRAG, Bayesian networks, knowledge graphs, large language models, GPT-4, Instacart",
-      "isAccessibleForFree": true,
+      "description": "A controlled comparison of Bayesian inference and GraphRAG on the same three graphs for completing a grocery basket, for known and cold-start customers, on three public grocery datasets. The manuscript is in preparation; results, code and result summaries will be released on publication.",
+      "keywords": "recommender systems, market basket analysis, cold start, GraphRAG, Bayesian networks, retrieval-augmented generation, large language models",
       "creativeWorkStatus": "In Preparation"
     }
   </script>
@@ -146,34 +144,33 @@
 
 <!-- Top App Bar -->
 <nav class="md-top-app-bar" id="top-bar">
-  <span class="md-top-app-bar__title">GraphRAG &amp; BN Recommender</span>
+  <span class="md-top-app-bar__title">Bayesian Inference or GraphRAG?</span>
   <div class="md-top-app-bar__nav">
     <a href="/"><i class="fas fa-home"></i> Home</a>
-    <a href="#abstract"><i class="fas fa-file-alt"></i> Abstract</a>
-    <a href="#architectures"><i class="fas fa-project-diagram"></i> Architectures</a>
-    <a href="#results"><i class="fas fa-chart-bar"></i> Results</a>
-    <a href="#access"><i class="fas fa-download"></i> Paper</a>
+    <a href="#abstract"><i class="fas fa-file-alt"></i> About</a>
+    <a href="#design"><i class="fas fa-project-diagram"></i> Study design</a>
+    <a href="#availability"><i class="fas fa-database"></i> Data &amp; code</a>
   </div>
 </nav>
 
 <!-- Hero Section -->
 <header class="md-hero">
-  <h1 class="md-display-medium">LLM-Augmented GraphRAG and Bayesian Networks for Cold-Start-Resilient Market Basket Recommendation</h1>
-  <p class="md-hero__subtitle">K. Ghamati, A. Fallahi, M. R. Shahabian Alashti &amp; A. Zaraki &bull; University of Hertfordshire</p>
+  <h1 class="md-display-medium">Bayesian Inference or GraphRAG? A Like-for-Like Comparison on the Same Graphs for Known and Cold-Start Customers</h1>
+  <p class="md-hero__subtitle">K. Ghamati, A. Fallahi, P. Sagharchiha &amp; M. R. Shahabian Alashti &bull; University of Hertfordshire &amp; Binj App Inc</p>
   <p class="md-hero__status-text"><i class="fas fa-pen"></i> In Preparation</p>
 </header>
 
 <main id="main-content">
   <div class="md-container md-sp-32">
 
-    <!-- About / Abstract -->
+    <!-- About -->
     <section class="md-section" id="abstract">
       <h2 class="md-headline-large md-mb-24">About the Paper</h2>
 
       <div class="md-author-card md-mb-24">
         <div class="md-author-card__info">
-          <div class="md-author-card__name">Khashayar Ghamati, Ali Fallahi, Mohamad Reza Shahabian Alashti &amp; Abolfazl Zaraki</div>
-          <div class="md-author-card__affiliation">Robotic Research Group, University of Hertfordshire, UK</div>
+          <div class="md-author-card__name">Khashayar Ghamati, Ali Fallahi, Pooya Sagharchiha &amp; Mohamad Reza Shahabian Alashti</div>
+          <div class="md-author-card__affiliation">Robotic Research Group, University of Hertfordshire, UK &bull; Binj App Inc, USA</div>
           <div class="md-author-card__links">
             <a href="https://scholar.google.com/citations?user=zRG8t_oAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
             <a href="https://orcid.org/0009-0002-6416-3127" target="_blank" rel="noopener" title="ORCID"><i class="fab fa-orcid"></i></a>
@@ -182,82 +179,49 @@
       </div>
 
       <p class="md-body-large">
-        Market basket recommendation systems face a persistent challenge known as the <b>cold start problem</b>, in which newly introduced items or users lack the historical interaction data that conventional algorithms depend on. This paper presents a comparative study of <b>ten recommendation architectures</b> spanning three families: Bayesian network models, graph-based retrieval-augmented generation (<b>GraphRAG</b>) systems with varying degrees of knowledge integration, and traditional baselines. All architectures are evaluated under warm and cold start conditions on the <b>Instacart</b> grocery dataset, comprising over <b>32 million order-product records</b>.
+        A retailer's graph of products, baskets and customers can be used for recommendation in two very different ways. The first is to <b>compute</b>: a probability for each product is derived from the graph (<b>Bayesian inference</b>). The second is to <b>retrieve</b>: facts from the graph are written out as text, and a large language model chooses the products (<b>GraphRAG</b>). Published comparisons usually give each kind of method its own graph, its own candidate products and different information about the customer, so it is unclear which way is more accurate, and for which customers.
       </p>
       <p class="md-body-large">
-        We introduce an <b>LLM-augmented GraphRAG</b> architecture employing a dedicated cold start handler that leverages <b>GPT-4 semantic reasoning</b> to maintain recommendation quality when historical data is absent. Experiments on a 500,000-record sample with 2,000 evaluation baskets reveal a nuanced performance landscape, and a final ablation isolates the cold start handler's contribution across structurally distinct deployment scenarios.
+        This paper reports a <b>controlled comparison</b>. Three graphs for completing a grocery basket are each used both ways, with the same graph, the same purchase history and the same candidate products, and with one open-weight language model for every LLM-based method. The comparison covers <b>known customers</b> and <b>cold start</b>, and it is run on three public grocery datasets.
       </p>
 
       <div class="md-highlight-box">
-        <p class="md-highlight-box__title"><i class="fas fa-lightbulb"></i> Key Insight</p>
-        <p>Graph-based representations provide an inherent buffering effect against cold start degradation that purely probabilistic models lack. When transaction data is absent, external knowledge (via GPT-4 semantic matching or a popularity prior) can bridge the gap and rescue a system from total collapse.</p>
+        <p class="md-highlight-box__title"><i class="fas fa-lock"></i> Results withheld until publication</p>
+        <p>The manuscript is being prepared for submission. The findings, the numerical results and the supporting data are not shown on this page yet; they will be published here together with the paper.</p>
       </div>
     </section>
 
-    <!-- Architectures -->
-    <section class="md-section" id="architectures">
-      <h2 class="md-headline-large md-mb-24">Three Families of Architectures</h2>
-      <h3 class="md-title-large md-mb-16">Ten systems, three paradigms, one apples-to-apples comparison</h3>
+    <!-- Study design -->
+    <section class="md-section" id="design">
+      <h2 class="md-headline-large md-mb-24">Study Design</h2>
+      <h3 class="md-title-large md-mb-16">Three graphs, two ways of using each, one shared set of inputs</h3>
 
       <div class="md-method-grid">
         <div class="md-method-card">
           <div class="md-method-card__icon"><i class="fas fa-project-diagram"></i></div>
-          <div class="md-method-card__title">Bayesian Network Models</div>
-          <div class="md-method-card__body">Two structural complexities: <b>Bayesian_V1</b> captures pairwise item co-occurrences via conditional probability distributions; <b>Bayesian_V3</b> employs user-based collaborative filtering with temporal priors for personalised recommendations. A hybrid Bayesian-Markov variant (V2) was prototyped but excluded after its O(B<sup>2</sup>) basket-comparison memory exhausted 126&nbsp;GB of RAM at scale.</div>
+          <div class="md-method-card__title">Three graphs</div>
+          <div class="md-method-card__body">A <b>product graph</b> links products that share baskets; a <b>basket graph</b> links similar baskets; a <b>customer graph</b> relates a customer to their own baskets and to similar customers. The graphs come from the first author's MSc research.</div>
         </div>
         <div class="md-method-card">
-          <div class="md-method-card__icon"><i class="fas fa-network-wired"></i></div>
-          <div class="md-method-card__title">GraphRAG Systems</div>
-          <div class="md-method-card__body">Graph-based retrieval-augmented generation over a product knowledge graph encoding categorical taxonomies, brand hierarchies, nutritional attributes, and semantic similarities. Variants differ in their degree of knowledge integration -- from pure graph retrieval to <b>LLM-augmented</b> reasoning with GPT-4.</div>
-        </div>
-        <div class="md-method-card">
-          <div class="md-method-card__icon"><i class="fas fa-snowflake"></i></div>
-          <div class="md-method-card__title">Cold Start Handler</div>
-          <div class="md-method-card__body">A dedicated module attached to the LLM-augmented GraphRAG. When historical interaction data is absent, it falls back to either <b>popularity priors</b> or <b>GPT-4 semantic matching</b> over the knowledge graph -- rescuing recommendation quality from total collapse.</div>
+          <div class="md-method-card__icon"><i class="fas fa-code-branch"></i></div>
+          <div class="md-method-card__title">Two ways of using a graph</div>
+          <div class="md-method-card__body"><b>Bayesian inference</b> ranks products by a score computed from the counts in the graph. <b>GraphRAG</b> gives a language model facts about each candidate that are taken from the same graph and asks it to rank them.</div>
         </div>
         <div class="md-method-card">
           <div class="md-method-card__icon"><i class="fas fa-balance-scale"></i></div>
-          <div class="md-method-card__title">Traditional Baselines</div>
-          <div class="md-method-card__body">Collaborative filtering and association-rule mining serve as well-understood reference points. Both rely on patterns extracted from historical co-occurrence data and are structurally incapable of handling items or users outside the observed interaction matrix.</div>
+          <div class="md-method-card__title">Like for like</div>
+          <div class="md-method-card__body">Within a pair, both methods receive the <b>same graph</b>, the <b>same purchase history</b> and the <b>same candidate products</b>. The differences that remain between the two are listed in the paper.</div>
+        </div>
+        <div class="md-method-card">
+          <div class="md-method-card__icon"><i class="fas fa-snowflake"></i></div>
+          <div class="md-method-card__title">Cold start</div>
+          <div class="md-method-card__body">A share of the customers and of the products is <b>held out</b> and removed from every graph, purchase history and count before any model is built, so that new customers and new products are new to every method.</div>
         </div>
       </div>
 
       <div class="md-highlight-box">
-        <p class="md-highlight-box__title"><i class="fas fa-flask"></i> Methodological Contribution</p>
-        <p>Rather than benchmarking a single new model, the study systematically maps the warm-vs-cold trade-off space across ten architectures, separating the contribution of <b>graph structure</b>, <b>LLM reasoning</b>, and <b>fallback strategy</b> as independent design dimensions.</p>
-      </div>
-    </section>
-
-    <!-- Results -->
-    <section class="md-section" id="results">
-      <h2 class="md-headline-large md-mb-24">Key Results</h2>
-      <h3 class="md-title-large md-mb-16">Warm performance, cold collapse, and rescue strategies</h3>
-
-      <ul>
-        <li><b>Warm scenario:</b> <b>Bayesian_V3</b> achieves the strongest F1@10 of <b>0.0528</b> among probabilistic models, while <b>GraphRAG_V3</b> leads among graph-based methods at <b>0.0569</b>.</li>
-        <li><b>Cold item scenario (10% product holdout):</b> <b>GraphRAG_V2</b> proves the most resilient, with only <b>12.8% degradation</b>. By contrast, GraphRAG_V3 and GraphRAG_LLM <i>without</i> a cold start handler suffer a complete <b>100% collapse</b>.</li>
-        <li><b>Cold start handler:</b> Restores GraphRAG_LLM to F1@10 = <b>0.0262</b> with the popularity strategy and <b>0.0208</b> with LLM-based semantic matching -- demonstrating that external knowledge can bridge the gap left by absent transaction data.</li>
-        <li><b>Popularity beats semantics in grocery:</b> In this domain, a simple popularity fallback outperforms LLM-based semantic matching as a cold start strategy.</li>
-        <li><b>Statistical significance:</b> Findings confirmed via paired <i>t</i>-tests and bootstrap confidence intervals across 160 cold item evaluation baskets.</li>
-      </ul>
-
-      <div class="md-stat-row md-mt-24">
-        <div class="md-stat-badge">
-          <div class="md-stat-badge__value">0.0569</div>
-          <div class="md-stat-badge__label">GraphRAG_V3 F1@10 (warm)</div>
-        </div>
-        <div class="md-stat-badge">
-          <div class="md-stat-badge__value">12.8%</div>
-          <div class="md-stat-badge__label">GraphRAG_V2 cold degradation</div>
-        </div>
-        <div class="md-stat-badge">
-          <div class="md-stat-badge__value">32M+</div>
-          <div class="md-stat-badge__label">Instacart order-product records</div>
-        </div>
-        <div class="md-stat-badge">
-          <div class="md-stat-badge__value">10</div>
-          <div class="md-stat-badge__label">Architectures compared</div>
-        </div>
+        <p class="md-highlight-box__title"><i class="fas fa-flask"></i> Fixed in advance</p>
+        <p>The hypotheses, the tests, the code, the prompts and all settings were fixed before the final test, and the final test was run once. The study plan and its file hashes will be released with the paper.</p>
       </div>
     </section>
 
@@ -265,39 +229,24 @@
     <section class="md-section">
       <h2 class="md-headline-large md-mb-24">Why It Matters</h2>
       <p class="md-body-large">
-        In grocery retail, the cold start problem is not an edge case but a routine operational reality: new products are introduced weekly, seasonal items appear and disappear, and new customers begin shopping without prior transaction history. This work advances the field by:
+        In grocery retail, cold start is a routine condition: new customers arrive without a purchase history, and new products enter the range every week. Graph-based probabilistic models and retrieval-augmented language models are both proposed for this setting, but they are rarely evaluated on the same inputs. A like-for-like comparison is needed before a retailer can decide which of the two to use, and for which customers.
+      </p>
+    </section>
+
+    <!-- Data, code and results -->
+    <section class="md-section" id="availability">
+      <h2 class="md-headline-large md-mb-24">Data, Code and Results</h2>
+      <p class="md-body-large">
+        The paper's data availability statement refers to this page. The following will be released here when the paper is published:
       </p>
       <ul>
-        <li>Providing a <b>systematic empirical comparison</b> of ten recommender architectures under realistic warm and cold start conditions on a 32M-record retail dataset</li>
-        <li>Demonstrating that <b>global graph pathways confer inherent cold start resilience</b> that purely probabilistic models cannot match</li>
-        <li>Introducing an <b>LLM-augmented GraphRAG with a dedicated cold start handler</b> that recovers performance when historical data is absent</li>
-        <li>Identifying a <b>cascade deployment strategy</b> that optimises coverage across both warm and cold scenarios</li>
+        <li>the <b>source code</b> for the graphs, the comparison models, the prompts and the analysis;</li>
+        <li>the <b>study plan</b> with its file hashes;</li>
+        <li>the <b>result summaries</b> behind every table of the paper.</li>
       </ul>
-      <div class="md-highlight-box md-mt-24">
-        <p class="md-highlight-box__title"><i class="fas fa-hands-helping"></i> Impact</p>
-        <p>These results give practitioners a principled basis for selecting recommender architectures and fallback strategies based on the warm/cold mixture of their deployment, rather than optimising for a single average-case metric.</p>
-      </div>
-    </section>
-
-    <!-- Open Science -->
-    <section class="md-section">
-      <h2 class="md-headline-large md-mb-24">Open Science &amp; Collaboration</h2>
       <p class="md-body-large">
-        We are committed to open, reproducible research. The source code for all ten architectures, the cold start handler, and the evaluation harness will be released when the paper is published. If you are interested in collaborating, extending the framework, or accessing pre-publication artifacts, please reach out.
+        The three datasets are public and are available from their providers under the providers' own terms; they are not redistributed here. Prompts and model answers contain baskets from the datasets and will not be published; they can be regenerated with the code.
       </p>
-      <div class="md-social-links" style="justify-content:center;">
-        <a href="https://scholar.google.com/citations?user=zRG8t_oAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar">
-          <i class="fas fa-graduation-cap"></i>
-        </a>
-        <a href="https://orcid.org/0009-0002-6416-3127" target="_blank" rel="noopener" title="ORCID">
-          <i class="fab fa-orcid"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- Download / Access -->
-    <section class="md-section" id="access">
-      <h2 class="md-headline-large md-mb-24">Full Paper &amp; Code</h2>
       <div style="text-align:center;padding:24px 0;">
         <a href="#" class="md-btn-outlined" onclick="showManuscriptDialog(event)" style="margin:8px;">
           <i class="fas fa-file-alt"></i> Read Manuscript
@@ -307,8 +256,24 @@
         </a>
       </div>
       <p class="md-body-small" style="text-align:center;color:var(--md-on-surface-variant);margin-top:16px;">
-        <i class="fas fa-info-circle"></i> Manuscript in preparation. The full paper, source code, and processed datasets will be released when the paper is published.
+        <i class="fas fa-info-circle"></i> Manuscript in preparation. The paper, the code and the result summaries will be released when the paper is published.
       </p>
+    </section>
+
+    <!-- Open Science -->
+    <section class="md-section">
+      <h2 class="md-headline-large md-mb-24">Open Science &amp; Collaboration</h2>
+      <p class="md-body-large">
+        We are committed to open, reproducible research. If you are interested in collaborating or in discussing the study before publication, please get in touch.
+      </p>
+      <div class="md-social-links" style="justify-content:center;">
+        <a href="https://scholar.google.com/citations?user=zRG8t_oAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar">
+          <i class="fas fa-graduation-cap"></i>
+        </a>
+        <a href="https://orcid.org/0009-0002-6416-3127" target="_blank" rel="noopener" title="ORCID">
+          <i class="fab fa-orcid"></i>
+        </a>
+      </div>
     </section>
 
   </div>
@@ -326,12 +291,12 @@
 <script>
   function showManuscriptDialog(event) {
     event.preventDefault();
-    alert("The manuscript is in preparation and will be released when the paper is published. For early access or discussion, please email: khashayar@ghamati.com");
+    alert("The manuscript is in preparation and will be released when the paper is published. For discussion, please email: khashayar@ghamati.com");
   }
 
   function showCodeDialog(event) {
     event.preventDefault();
-    alert("Source code will be released when the paper is published. For early access or collaboration, please email: khashayar@ghamati.com");
+    alert("Source code will be released when the paper is published. For collaboration, please email: khashayar@ghamati.com");
   }
 
   // Top app bar scroll elevation
